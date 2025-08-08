@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Contenido Hiperrealista 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #e5e7eb;
+        }
+        .glass-card {
+            background: rgba(31, 41, 55, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .display-panel {
+            background-color: #1f2937; /* Fallback color */
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 1.5rem 1.5rem;
+            border: 1px solid #4b5563;
+            border-radius: 1rem;
+            box-shadow: 0 0 40px rgba(79, 70, 229, 0.2), inset 0 0 15px rgba(0,0,0,0.6);
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #6366f1;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .shine-button {
+            position: relative;
+            overflow: hidden;
+        }
+        .shine-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: all 0.6s;
+        }
+        .shine-button:hover::before {
+            left: 100%;
+        }
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #9ca3af;
+            transition: color 0.3s;
+        }
+        .icon-btn:hover {
+            color: #e5e7eb;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-5xl mx-auto">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-600">Creador del Futuro</h1>
+            <p class="text-lg text-gray-400 mt-2">Genera contenido con opciones dinámicas y estilos avanzados.</p>
+            <p class="text-xl font-semibold text-indigo-300 tracking-widest mt-3">ByZapa</p>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Columna de Generación -->
+            <div class="flex flex-col gap-4">
+                <!-- Pestañas de Imagen/Video -->
+                <div class="flex border-b border-gray-700">
+                    <button id="tab-image" class="w-full py-3 px-4 text-center font-semibold border-b-2 border-indigo-500 text-white">Imagen</button>
+                    <button id="tab-video" class="w-full py-3 px-4 text-center font-semibold text-gray-500 cursor-not-allowed" title="Función en desarrollo">Video (Próximamente)</button>
+                </div>
+
+                <!-- Panel de Generación de Imagen -->
+                <div id="panel-image" class="space-y-6">
+                    <div class="glass-card p-6 rounded-2xl shadow-lg">
+                        <label for="prompt" class="block text-sm font-medium text-gray-300 mb-2">Tu Idea:</label>
+                        <textarea id="prompt" rows="3" class="w-full p-3 bg-gray-900 border border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Describe la imagen que quieres crear..."></textarea>
+                        
+                        <div class="flex items-center gap-4 mt-4">
+                             <button id="generate-btn" class="shine-button w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-105">
+                                Generar Imagen
+                            </button>
+                            <button id="copy-prompt-btn" title="Copiar Prompt" class="icon-btn p-3 bg-gray-700 hover:bg-gray-600 rounded-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2V10a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Modificadores de Estilo -->
+                    <div class="glass-card p-4 rounded-2xl">
+                        <h3 class="text-base font-semibold mb-3 text-gray-300">Modificadores de Estilo</h3>
+                        <div id="style-modifiers" class="flex flex-wrap gap-2">
+                            <button class="style-btn text-xs py-1 px-3 bg-gray-700 hover:bg-indigo-500 rounded-full transition">Fotorrealista</button>
+                            <button class="style-btn text-xs py-1 px-3 bg-gray-700 hover:bg-indigo-500 rounded-full transition">Arte Conceptual</button>
+                            <button class="style-btn text-xs py-1 px-3 bg-gray-700 hover:bg-indigo-500 rounded-full transition">Neón Punk</button>
+                            <button class="style-btn text-xs py-1 px-3 bg-gray-700 hover:bg-indigo-500 rounded-full transition">Render 3D</button>
+                            <button class="style-btn text-xs py-1 px-3 bg-gray-700 hover:bg-indigo-500 rounded-full transition">Estilo Ghibli</button>
+                            <button class="style-btn text-xs py-1 px-3 bg-gray-700 hover:bg-indigo-500 rounded-full transition">Cinematográfico</button>
+                        </div>
+                    </div>
+
+                    <!-- Paneles de Inspiración Dinámica -->
+                    <div id="inspiration-panels" class="space-y-4"></div>
+
+                </div>
+            </div>
+
+            <!-- Columna de Visualización -->
+            <div class="display-panel lg:min-h-full">
+                <div id="image-container" class="w-full h-full flex items-center justify-center flex-grow">
+                    <div id="placeholder" class="text-center text-gray-500">
+                        <svg class="mx-auto h-16 w-16 text-gray-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.375a6.375 6.375 0 006.375-6.375h.038a4.5 4.5 0 00-8.812-2.122A4.5 4.5 0 0012 18.375zM12 18.375A6.375 6.375 0 015.625 12h-.038a4.5 4.5 0 018.812-2.122A4.5 4.5 0 0112 18.375z" />
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.75v.008m0 16.5V12m0 0v-1.5m0 1.5v1.5m0-1.5H12m0 0h-1.5m1.5 0h1.5M12 6.75v-1.5m0 1.5v1.5m0-1.5h-1.5m1.5 0h1.5m-1.5 0a.375.375 0 110-.75.375.375 0 010 .75z" />
+                        </svg>
+                        <p class="mt-4">El núcleo de IA espera tu comando.</p>
+                    </div>
+                    <div id="loader" class="loader hidden"></div>
+                    <img id="result-image" src="" alt="Imagen generada" class="hidden w-full h-full object-contain rounded-lg">
+                </div>
+                 <div id="error-message" class="hidden text-center text-red-400 p-4"><p>¡Ups! Algo salió mal.</p><p id="error-text" class="text-sm"></p></div>
+                 <button id="download-btn" class="hidden w-full mt-4 bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition">Descargar Imagen</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- ELEMENTOS DEL DOM ---
+        const promptInput = document.getElementById('prompt');
+        const generateBtn = document.getElementById('generate-btn');
+        const copyPromptBtn = document.getElementById('copy-prompt-btn');
+        const styleModifiersContainer = document.getElementById('style-modifiers');
+        
+        const imageContainer = document.getElementById('image-container');
+        const placeholder = document.getElementById('placeholder');
+        const loader = document.getElementById('loader');
+        const resultImage = document.getElementById('result-image');
+        const errorMessage = document.getElementById('error-message');
+        const errorText = document.getElementById('error-text');
+        const downloadBtn = document.getElementById('download-btn');
+        const inspirationPanelsContainer = document.getElementById('inspiration-panels');
+
+        // --- BASES DE DATOS DE PROMPTS ---
+        const promptDatabase = {
+            viral: [
+                "Moda bioluminiscente en las calles de Tokio", "Un jardín vertical cubriendo un rascacielos abandonado", "Cyborg detallado con cromo y neón en un mercado nocturno", "Un océano alienígena bajo dos soles", "Arquitectura imposible que desafía la gravedad", "Retrato de un 'data-gardener' cuidando servidores como plantas", "Un festival de música holográfico en el desierto", "Vehículo autónomo de lujo explorando Marte"
+            ],
+            power: [
+                "Mientras ellos critican, yo construyo. - ByZapa", "El futuro no se predice, se crea.", "Convierte la visión en una realidad tangible.", "La innovación es mi única respuesta.", "Donde otros ven un muro, yo veo un lienzo.", "Construyendo el mañana, hoy.", "El silencio es para los pensadores, la acción para los creadores.", "No persigas el éxito, constrúyelo."
+            ],
+            fusions: [
+                "Robot influencer presentando moda sostenible en la pasarela", "Una mascota biónica jugando en un café de gatos viral", "Chef robot emplatando meticulosamente 'comida imposible'", "Atleta cyborg compitiendo en un e-sport holográfico", "Un DJ androide mezclando música con ondas cerebrales", "Un detective robot investigando una escena del crimen en 'slow motion'", "Híbrido de humano y planta meditando en un bosque de neón", "Un monje robot alcanzando la singularidad digital"
+            ]
+        };
+
+        const inspirationCategories = [
+            { id: 'viral', title: 'Inspiración Viral 2025' },
+            { id: 'fusions', title: 'Fusiones IA & Virales' },
+            { id: 'power', title: 'Frases de Poder' }
+        ];
+
+        // --- FUNCIONES ---
+
+        /** Baraja un array y devuelve un número específico de elementos */
+        function getRandomItems(arr, num) {
+            return [...arr].sort(() => 0.5 - Math.random()).slice(0, num);
+        }
+
+        /** Refresca los prompts de una categoría específica */
+        function refreshPrompts(categoryId) {
+            const panel = document.querySelector(`[data-category-id="${categoryId}"]`);
+            if (!panel) return;
+            const container = panel.querySelector('.inspiration-btn-container');
+            container.innerHTML = ''; // Limpiar botones existentes
+            const prompts = getRandomItems(promptDatabase[categoryId], 4);
+            prompts.forEach(prompt => {
+                const button = document.createElement('button');
+                button.className = 'inspiration-btn text-sm text-left p-3 bg-gray-800 hover:bg-gray-700 rounded-lg transition w-full';
+                button.textContent = prompt;
+                button.onclick = () => { promptInput.value = prompt; };
+                container.appendChild(button);
+            });
+        }
+
+        /** Crea e inicializa todos los paneles de inspiración */
+        function initializeInspirationPanels() {
+            inspirationCategories.forEach(category => {
+                const panel = document.createElement('div');
+                panel.className = 'glass-card p-4 rounded-2xl';
+                panel.dataset.categoryId = category.id;
+                
+                panel.innerHTML = `
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-base font-semibold text-gray-300">${category.title}</h3>
+                        <button class="icon-btn refresh-btn" title="Nuevas ideas">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h5M20 20v-5h-5M4 4l16 16" transform="rotate(90 12 12)" /></svg>
+                        </button>
+                    </div>
+                    <div class="inspiration-btn-container grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                `;
+                inspirationPanelsContainer.appendChild(panel);
+                panel.querySelector('.refresh-btn').onclick = () => refreshPrompts(category.id);
+                refreshPrompts(category.id);
+            });
+        }
+        
+        /** Muestra un mensaje de error */
+        function showError(message) {
+            errorText.textContent = message;
+            errorMessage.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            loader.classList.add('hidden');
+            resultImage.classList.add('hidden');
+            downloadBtn.classList.add('hidden');
+        }
+
+        /** Oculta el mensaje de error */
+        function hideError() {
+            errorMessage.classList.add('hidden');
+        }
+
+        /** Genera la imagen llamando a la API */
+        async function generateImage(userPrompt, retries = 3, delay = 1000) {
+            placeholder.classList.add('hidden');
+            resultImage.classList.add('hidden');
+            hideError();
+            downloadBtn.classList.add('hidden');
+            loader.classList.remove('hidden');
+            generateBtn.disabled = true;
+            generateBtn.textContent = 'Generando...';
+
+            const payload = { instances: { prompt: userPrompt }, parameters: { "sampleCount": 1 } };
+            const apiKey = ""; // Canvas proporcionará la clave en tiempo de ejecución
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    if (retries > 0) {
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        return generateImage(userPrompt, retries - 1, delay * 2);
+                    } else {
+                        const errorBody = await response.json();
+                        throw new Error(`Error de la API: ${response.status}. ${JSON.stringify(errorBody.error || {})}`);
+                    }
+                }
+
+                const result = await response.json();
+                if (result.predictions && result.predictions[0]?.bytesBase64Encoded) {
+                    const imageUrl = `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+                    resultImage.src = imageUrl;
+                    resultImage.classList.remove('hidden');
+                    downloadBtn.classList.remove('hidden');
+                } else {
+                    throw new Error("La respuesta de la API no contenía datos de imagen válidos.");
+                }
+            } catch (error) {
+                console.error('Error al generar la imagen:', error);
+                showError(error.message || "No se pudo conectar con el servicio.");
+                placeholder.classList.remove('hidden');
+            } finally {
+                loader.classList.add('hidden');
+                generateBtn.disabled = false;
+                generateBtn.textContent = 'Generar Imagen';
+            }
+        }
+
+        // --- EVENT LISTENERS ---
+        generateBtn.addEventListener('click', () => {
+            const prompt = promptInput.value;
+            if (!prompt) {
+                showError("Por favor, introduce una idea para generar la imagen.");
+                return;
+            }
+            generateImage(prompt);
+        });
+
+        styleModifiersContainer.addEventListener('click', (e) => {
+            if (e.target.classList.contains('style-btn')) {
+                const styleText = e.target.textContent;
+                promptInput.value = promptInput.value ? `${promptInput.value}, ${styleText}` : styleText;
+            }
+        });
+
+        copyPromptBtn.addEventListener('click', () => {
+            const textToCopy = promptInput.value;
+            if (!textToCopy) return;
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = textToCopy;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+            // Feedback visual
+            copyPromptBtn.style.color = '#4ade80'; // green-400
+            setTimeout(() => { copyPromptBtn.style.color = ''; }, 1000);
+        });
+
+        downloadBtn.addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.href = resultImage.src;
+            link.download = 'imagen-generada-ia.png';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+
+        // --- INICIALIZACIÓN ---
+        initializeInspirationPanels();
+    });
+    </script>
+</body>
+</html>
